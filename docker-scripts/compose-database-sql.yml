@@ -1,0 +1,19 @@
+version: "1"
+
+services:
+   sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: db-mssql
+    restart: always
+    ports:
+    - 1477:1433
+    environment:
+    - ACCEPT_EULA=Y
+    - SA_PASSWORD=qwer1234
+    networks:
+    - tdparcial2025
+    
+networks:
+  tdparcial2025:
+    name: ms-unu
+

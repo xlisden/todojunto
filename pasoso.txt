@@ -1,0 +1,182 @@
+### GitHub
+
+git config user.name "xlisden"
+git config user.email "dayenira.delgado@gmail.com"
+
+### Docker
+
+docker compose -f ./compose-database-mysql.yml up -d
+
+### SQL
+
+#### MySQL
+
+CREATE DATABASE tdparcialmysql;
+
+USE tdparcialmysql;
+
+CREATE TABLE Alumno (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	nombre VARCHAR(100) NOT NULL,
+	nota DECIMAL(10,2) NOT NULL
+);
+
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost:3307/db_operation
+spring.datasource.username=root
+spring.datasource.password=Unu#2024
+
+#### SqlServer
+
+CREATE DATABASE tdparcialsqlserver;
+
+USE tdparcialsqlserver;
+
+CREATE TABLE Alumno (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nombre VARCHAR(100) NOT NULL,
+	fechaContratacion DATE NOT NULL
+);
+
+spring.datasource.driverClassName=com.microsoft.sqlserver.jdbc.SQLServerDriver
+spring.datasource.url=jdbc:sqlserver://localhost:1435;databaseName=db_security;encrypt=true;trustServerCertificate=true;
+spring.datasource.username=sa
+spring.datasource.password=Unu#2024
+
+#### Postgres
+
+CREATE DATABASE tdparcialpostgres;
+
+SET search_path TO tdparcialpostgres;
+
+CREATE TABLE public.paseo (
+	id int GENERATED ALWAYS AS IDENTITY NOT NULL,
+	lugar varchar(100) NOT NULL,
+	presupuesto decimal NOT NULL,
+	fecha date NOT NULL,
+	CONSTRAINT paseo_pk PRIMARY KEY (id)
+);
+
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5433/db_invoice
+spring.datasource.username=postgres
+spring.datasource.password=Unu#2024
+
+#### MongoDB
+
+spring.application.name=demoMongo
+spring.data.mongodb.uri=mongodb://localhost:27017/tdparcialmongo
+spring.data.mongodb.database=tdparcialmongo
+
+
+### Back
+
+#### Dependencias
+
+- lombok
+- spring web
+- jpa
+- mysql
+- sqlserver
+
+#### Estructura
+
+- controller
+- model
+	- dto
+- repository
+-service
+
+#### Puerto
+
+server.port = 8080
+
+#### Swagger
+
+http://localhost:8080/swagger-ui/index.html
+<dependency>
+	<groupId>org.springdoc</groupId>
+	<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+	<version>2.5.0</version>
+</dependency>
+
+#### Log con Block de notas
+
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-log4j2</artifactId>
+</dependency>
+
+- application.properties
+
+logging.file.path=./logs
+logging.logback.rollingpolicy.max-file-size=10MB
+
+- log4j2.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="LOG_PATH">${sys:logging.file.path:-./logs}</Property>
+        <Property name="MAX_SIZE">${sys:logging.file.max-size:-10MB}</Property>
+        <Property name="APP_NAME">${sys:spring.application.name:-demoLogs}</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Consola -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d [%t] %-5p %c - %m%n"/>
+        </Console>
+
+        <RollingFile name="RollingFile"
+                     fileName="${LOG_PATH}/${APP_NAME}.txt"
+                     filePattern="${LOG_PATH}/${APP_NAME}-%d{yyyy-MM-dd}-%i.txt.gz">
+            <PatternLayout pattern="%d [%t] %-5p %c - %m%n"/>
+            <Policies>
+                <OnStartupTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="${MAX_SIZE}"/>
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="RollingFile" />
+        </Root>
+
+        <Logger name="com.example" level="debug" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="RollingFile" />
+        </Logger>
+    </Loggers>
+</Configuration>
+
+#### Api Routes
+
+package yt.day.mcc_customer_service.util;
+
+public class ApiRESTRoutes {
+
+    public static class CustomersRoutes {
+        private CustomersRoutes() {
+            throw  new UnsupportedOperationException();
+        }
+
+        public static final String BASE = "/api/customers";
+        public static final String getByCode = "/code/{code}";
+    }
+
+}
+
+#### GlobalExceptionHandler
+
+
+-------------------------------------------------
+
+True Dark - Ahmed Elshaer
+Postmn Ayu Dark
+
+https://github.com/xlisden/repositorio
